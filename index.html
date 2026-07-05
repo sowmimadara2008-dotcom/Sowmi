@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Queen - Ultimate Surprise ❤️</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Caveat:wght=700&family=Poppins:wght=300;400;600;800&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #070112;
+            color: #ffffff;
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            perspective: 1200px;
+        }
+
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            background: radial-gradient(circle at center, #18052c 0%, #06010e 100%);
+        }
+
+        .stage {
+            position: absolute;
+            width: 90%;
+            max-width: 460px;
+            padding: 35px 25px;
+            background: rgba(18, 7, 36, 0.7);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border: 1.5px solid rgba(255, 71, 126, 0.2);
+            border-radius: 30px;
+            box-shadow: 0 40px 80px rgba(0,0,0,0.9), inset 0 0 40px rgba(255, 71, 126, 0.08);
+            z-index: 10;
+            text-align: center;
+            opacity: 0;
+            transform: scale(0.7) rotateY(45deg) translateZ(-200px);
+            pointer-events: none;
+            transition: all 0.9s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .stage.active {
+            opacity: 1;
+            transform: scale(1) rotateY(0deg) translateZ(0);
+            pointer-events: auto;
+        }
+
+        h1 {
+            font-size: 2.1rem;
+            background: linear-gradient(45deg, #ff477e, #ff85a2, #ff0055);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        h2 {
+            font-family: 'Caveat', cursive;
+            font-size: 2.3rem;
+            color: #ff85a2;
+            margin-bottom: 15px;
+        }
+
+        .story-text {
+            font-size: 1.05rem;
+            line-height: 1.7;
+            color: #f1e4ff;
+            margin-bottom: 25px;
+        }
+
+        .poem-box {
+            font-size: 1.25rem;
+            line-height: 1.8;
+            color: #ffe6ee;
+            font-weight: 500;
+            background: rgba(255, 71, 126, 0.05);
+            border-left: 4px solid #ff477e;
+            padding: 15px;
+            border-radius: 0 15px 15px 0;
+            margin: 20px 0;
+            text-align: left;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #ff477e, #ff0055);
+            color: white;
+            border: none;
+            padding: 15px 35px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(255, 71, 126, 0.4);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .btn:hover {
+            transform: translateY(-4px) scale(1.03);
+            box-shadow: 0 15px 30px rgba(255, 71, 126, 0.6);
+        }
+
+        .choice-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .choice-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 71, 126, 0.2);
+            color: white;
+            padding: 14px;
+            border-radius: 15px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .choice-btn:hover {
+            background: rgba(255, 71, 126, 0.15);
+            border-color: #ff477e;
+            transform: translateX(5px);
+        }
+
+        .hourglass-wrapper {
+            position: relative;
+            width: 100px;
+            height: 160px;
+            margin: 30px auto;
+        }
+
+        .hourglass-frame {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 1.2s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        .hourglass-frame::before, .hourglass-frame::after {
+            content: '';
+            position: absolute;
+            left: 5%;
+            width: 90%;
+            height: 8px;
+            background: linear-gradient(90deg, #b91c1c, #ff477e, #b91c1c);
+            border-radius: 4px;
+            box-shadow: 0 0 15px #ff477e;
+            z-index: 5;
+        }
+        .hourglass-frame::before { top: 0; }
+        .hourglass-frame::after { bottom: 0; }
+
+        .glass-top, .glass-bottom {
+            position: absolute;
+            left: 10%;
+            width: 80%;
+            height: 75px;
+            border: 2px solid rgba(255, 71, 126, 0.4);
+            box-shadow: inset 0 0 20px rgba(255,255,255,0.1);
+            overflow: hidden;
+        }
+
+        .glass-top {
+            top: 8px;
+            border-radius: 50% 50% 15% 15% / 80% 80% 20% 20%;
+            border-bottom: none;
+        }
+
+        .glass-bottom {
+            bottom: 8px;
+            border-radius: 15% 15% 50% 50% / 20% 20% 80% 80%;
+            border-top: none;
+        }
+
+        .sand-top-fill {
+            position: absolute;
+            bottom: 0;
+            left: 5%;
+            width: 90%;
+            height: 100%;
+            background: radial-gradient(circle at top, #ff85a2, #ff477e);
+            border-radius: 50% 50% 0 0;
+            transform-origin: bottom center;
+            animation: emptyTop 10s linear infinite;
+        }
+
+        .sand-stream-flow {
+            position: absolute;
+            top: 78px;
+            left: 49%;
+            width: 3px;
+            height: 78px;
+            background: linear-gradient(to bottom, #ff85a2, #ff477e);
+            z-index: 2;
+            box-shadow: 0 0 8px #ff477e;
+        }
+
+        .sand-bottom-fill {
+            position: absolute;
+            bottom: 0;
+            left: 5%;
+            width: 90%;
+            height: 0%;
+            background: radial-gradient(circle at bottom, #ff477e, #ff85a2);
+            border-radius: 0 0 50% 50%;
+            animation: fillBottom 10s linear infinite;
+        }
+
+        .live-counter {
+            font-size: 1.2rem;
+            color: #ffb3c6;
+            font-weight: 700;
+            margin-top: 15px;
+            letter-spacing: 1px;
+            text-shadow: 0 0 10px rgba(255,71,126,0.3);
+        }
+
+        .gif-frame {
+            width: 100%;
+            border-radius: 22px;
+            overflow: hidden;
+            margin: 20px 0;
+            border: 2.5px solid #ff477e;
+            box-shadow: 0 15px 40px rgba(255, 71, 126, 0.3);
+            background: #000;
+        }
+
+        .gif-frame img {
+            width: 100%;
+            display: block;
+            max-height: 280px;
+            object-fit: cover;
+        }
+
+        @keyframes emptyTop {
+            0% { transform: scaleY(1); }
+            100% { transform: scaleY(0); }
+        }
+
+        @keyframes fillBottom {
+            0% { height: 0%; }
+            100% { height: 95%; }
+        }
+
+        .particle-heart {
+            position: absolute;
+            color: #ff477e;
+            pointer-events: none;
+            opacity: 0;
+            animation: floatUp 6s linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(105vh) scale(0.5) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.6; }
+            90% { opacity: 0.6; }
+            100% { transform: translateY(-10vh) scale(1.2) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="bg-canvas"></div>
+    <audio id="bgm" loop><source src="bgm.mp3" type="audio/mpeg"></audio>
+
+    <div class="stage active" id="stage1">
+        <h1>Stop Right There! 🛑</h1>
+        <h2>Enna Thangam... Enge Poringo?</h2>
+        <p class="story-text">Unakkaga yaro oru periya secret page design panni wait பண்ணிட்டு இருக்காங்க! Adha open பண்ணனும்னா phone volume full-ah வச்சுட்டு, கன்பார்ம் பண்ணிட்டு உள்ள வா...</p>
+        <div class="choice-container">
+            <button class="choice-btn" onclick="startSurprise(true)">🔊 Ok, Volume Full-ah Vachtyen!</button>
+            <button class="choice-btn" onclick="alert('Volume full-ah vacha thaan unmaiyaana feel kedaikkum chellam! 😉')">🔇 Naan vekka maaten</button>
+        </div>
+    </div>
+
+    <div class="stage" id="stage2">
+        <h1>Let's Test Your Love! 🧠✨</h1>
+        <h2>Oru Kutty Test Pass Panna Thaan Gift Kedaikkum...</h2>
+        <p class="story-text" style="text-align: left; font-weight: 600; color: #ff85a2;">Q: Iniku unaku Advance Surprise kudukura andha payan un mela evlo love vachurukan?</p>
+        <div class="choice-container">
+            <button class="choice-btn" onclick="wrongChoice(this)">Konjam thaan</button>
+            <button class="choice-btn" onclick="wrongChoice(this)">Therila, regular ah sandai poduvan</button>
+            <button class="choice-btn" onclick="advanceStage(3)">Uyira vida romba romba adhigama! ❤️</button>
+        </div>
+        <p id="error-msg" style="color: #ff477e; font-size: 0.9rem; font-weight: bold; margin-top: 10px; min-height: 20px;"></p>
+    </div>
+
+    <div class="stage" id="stage3">
+        <h1>Nee En Ulagamadi... 🌹</h1>
+        <div class="poem-box">
+            "உலகில் எத்தனையோ அழகான மனிதர்கள் இருந்தாலும், என் விழி தேடிய ஒற்றை பேரழகு நீ மட்டுமே! என் வாழ்க்கை முழுமை அடைந்ததே உன்னால்தான் கண்மணி..."
+        </div>
+        <p class="story-text">Un kooda vazhura ovvoru second-um oru adhisayamaan varam dhi enaku. Neram epdi pogudhune therila. Adhuba pathi thaan namba adutha page la pakka porom...</p>
+        <button class="btn" onclick="advanceStage(4)">Neram Enna Aachu? ⏳</button>
+    </div>
+
+    <div class="stage" id="stage4">
+        <h1>Namakkaga Odum Neram ⏳</h1>
+        <p class="story-text" style="font-size: 0.95rem;">Namba love ah maari indha time-um non-stop ah un bday kaga odite iruku. July 13 varaikum indha time thala kila thirumbi live ah odite irukum paaru!</p>
+        
+        <div class="hourglass-wrapper">
+            <div class="hourglass-frame" id="hourglassElement">
+                <div class="glass-top"><div class="sand-top-fill"></div></div>
+                <div class="sand-stream-flow"></div>
+                <div class="glass-bottom"><div class="sand-bottom-fill"></div></div>
+            </div>
+        </div>
+
+        <div class="live-counter" id="countdownDisplay">00D : 00H : 00M : 00S</div>
+        <button class="btn" onclick="advanceStage(5)" style="margin-top: 20px;">The Grand Final 🎁</button>
+    </div>
+
+    <div class="stage" id="stage5">
+        <h1>Advance Happy Birthday, My Queen! 👑🎉</h1>
+        <p class="story-text" style="font-style: italic; font-size: 1rem; margin-bottom: 12px; color: #ffe6ee;">
+            "In all the world, there is no heart for me like yours. In all the world, there is no love for you like mine." Advance birthday wishes to the queen who rules my heart forever!
+        </p>
+        
+        <div class="gif-frame">
+            <img src="gif1.gif" alt="Our Beautiful Memory">
+        </div>
+        
+        <p style="font-size: 1.1rem; color: #ff477e; font-weight: 800; font-family: 'Caveat', cursive;">Nee illamal naan illai chellam! Forever Yours! 💖</p>
+    </div>
+
+    <script>
+        function advanceStage(targetIndex) {
+            document.querySelectorAll('.stage').forEach(stg => stg.classList.remove('active'));
+            document.getElementById('stage' + targetIndex).classList.add('active');
+
+            if (targetIndex === 4) {
+                setInterval(() => {
+                    const hg = document.getElementById('hourglassElement');
+                    hg.style.transform = hg.style.transform === 'rotate(180deg)' ? 'rotate(0deg)' : 'rotate(180deg)';
+                }, 10000);
+            }
+        }
+
+        function startSurprise(isReady) {
+            if(isReady) {
+                const song = document.getElementById("bgm");
+                song.play().catch(err => console.log("BGM playback triggered"));
+                advanceStage(2);
+            }
+        }
+
+        function wrongChoice(element) {
+            const msgs = [
+                "Ayyoyo Thappu! Un mela avan uyire vachurukan! 😤 Nalla yosichi click pannu...",
+                "Chelladhu chelladhu! Innoru vaati try பண்ணு தங்கம்! 😜",
+                "Appadilaam solla koodadhu! Correct-ana options click pannunga madam!"
+            ];
+            const randomMsg = msgs[Math.floor(Math.random() * msgs.length)];
+            document.getElementById("error-msg").innerText = randomMsg;
+            element.style.transform = 'scale(0.9)';
+            element.style.opacity = '0.5';
+        }
+
+        const targetBday = new Date("July 13, 2026 00:00:00").getTime();
+        setInterval(() => {
+            const currentTime = new Date().getTime();
+            const difference = targetBday - currentTime;
+
+            const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((difference % (1000 * 60)) / 1000);
+
+            if(document.getElementById("countdownDisplay")) {
+                document.getElementById("countdownDisplay").innerText = `${days}Days : ${hours}Hrs : ${minutes}Mins : ${seconds}Secs`;
+            }
+        }, 1000);
+
+        const bgLayer = document.getElementById('bg-canvas');
+        const heartIcons = ['❤️', '💖', '✨', '🌸', '💕'];
+        function spawnPremiumParticles() {
+            const particle = document.createElement('div');
+            particle.classList.add('particle-heart');
+            particle.innerText = heartIcons[Math.floor(Math.random() * heartIcons.length)];
+            particle.style.left = Math.random() * 100 + 'vw';
+            particle.style.fontSize = Math.random() * 18 + 12 + 'px';
+            const dynamicDuration = Math.random() * 3 + 5;
+            particle.style.animationDuration = dynamicDuration + 's';
+            bgLayer.appendChild(particle);
+            setTimeout(() => { particle.remove(); }, dynamicDuration * 1000);
+        }
+        setInterval(spawnPremiumParticles, 350);
+    </script>
+</body>
+</html>
